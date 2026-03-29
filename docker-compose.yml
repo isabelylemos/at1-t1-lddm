@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:15
+    container_name: library_postgres_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: isabely_user
+      POSTGRES_PASSWORD: senha_segura
+      POSTGRES_DB: library_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
